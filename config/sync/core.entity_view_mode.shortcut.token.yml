@@ -1,0 +1,11 @@
+uuid: cad1010c-7aef-4ea7-8fa1-355c5dcb13d6
+langcode: en
+status: true
+dependencies:
+  module:
+    - shortcut
+id: shortcut.token
+label: Token
+description: null
+targetEntityType: shortcut
+cache: true

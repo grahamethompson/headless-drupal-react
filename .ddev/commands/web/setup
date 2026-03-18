@@ -1,0 +1,53 @@
+#!/bin/bash
+## Description: Install Drupal 11, wire local settings, enable JSON:API, and seed demo content.
+## Usage: setup
+set -euo pipefail
+
+echo "Installing Composer dependencies..."
+composer install
+
+echo "Preparing Drupal writable directories..."
+mkdir -p web/sites/default/files
+mkdir -p private
+mkdir -p config/sync
+
+if [ ! -f web/sites/default/settings.php ]; then
+  cp web/sites/default/default.settings.php web/sites/default/settings.php
+fi
+
+cp -f resources/drupal/settings.local.php web/sites/default/settings.local.php
+cp -f resources/drupal/services.local.yml web/sites/default/services.local.yml
+
+if ! grep -q "settings.local.php" web/sites/default/settings.php; then
+  cat <<'PHP' >> web/sites/default/settings.php
+
+if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
+  include $app_root . '/' . $site_path . '/settings.local.php';
+}
+PHP
+fi
+
+chmod 664 web/sites/default/settings.php web/sites/default/settings.local.php || true
+chmod -R 775 web/sites/default/files private config || true
+
+if [ ! -f web/sites/default/files/.htaccess ]; then
+  cp web/sites/default/default.htaccess web/sites/default/files/.htaccess || true
+fi
+
+echo "Installing Drupal..."
+if ! drush status --field=bootstrap | grep -q "Successful"; then
+  drush site:install standard     --account-name=admin     --account-pass=admin     --site-name="Drupal 11 Headless Starter"     -y
+fi
+
+echo "Enabling JSON:API..."
+drush en jsonapi -y
+drush cr
+
+echo "Seeding demo content..."
+drush php:script scripts/seed-demo-content.php
+
+echo ""
+echo "Done."
+echo "Drupal admin: $(drush uli --name=admin)"
+echo "Drupal API:   $(drush php:eval 'print \Drupal::request()->getSchemeAndHttpHost();')/jsonapi/node/article"
+echo "React app:    https://${DDEV_HOSTNAME%%,*}:5173"

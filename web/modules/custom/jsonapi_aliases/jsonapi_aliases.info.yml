@@ -1,0 +1,13 @@
+name: JSON API Aliases
+type: module
+description: Use drupal path aliases for JSON API requests.
+core_version_requirement: ^11
+package: Web services
+dependencies:
+  - drupal:path
+  - drupal:jsonapi
+
+# Information added by Drupal.org packaging script on 2024-08-28
+version: '2.0.0-alpha7'
+project: 'jsonapi_aliases'
+datestamp: 1724850220

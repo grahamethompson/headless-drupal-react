@@ -1,0 +1,6 @@
+_core:
+  default_config_hash: 3iWTMU7B9vIW47OHnlBiLmixJ6J3-5TZhwFT8mnEogo
+path_prefix: api
+entity_types:
+  - node
+  - taxonomy_term

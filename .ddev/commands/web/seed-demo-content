@@ -1,0 +1,6 @@
+#!/bin/bash
+## Description: Seed example Article content for the React frontend.
+## Usage: seed-demo-content
+set -euo pipefail
+drush php:script scripts/seed-demo-content.php
+drush cr
