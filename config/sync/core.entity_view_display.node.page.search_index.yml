@@ -1,0 +1,17 @@
+uuid: 61c9e69c-2bc8-4c23-921c-b7f7d246d03f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.search_index
+    - field.field.node.page.body
+    - node.type.page
+id: node.page.search_index
+targetEntityType: node
+bundle: page
+mode: search_index
+content: {  }
+hidden:
+  body: true
+  links: true
+  search_api_excerpt: true
