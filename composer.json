@@ -20,6 +20,8 @@
     "drupal/core-project-message": "^11",
     "drupal/core-recipe-unpack": "^11",
     "drupal/core-recommended": "^11",
+    "drupal/data_pipelines": "^2.2",
+    "drupal/data_pipelines_elasticsearch-data_pipelines_elasticsearch": "^2.0",
     "drupal/elasticsearch_search_api": "^2.2",
     "drupal/facets": "^3.0",
     "drupal/jsonapi_search_api": "^1.0@RC",
