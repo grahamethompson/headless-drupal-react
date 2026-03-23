@@ -12,21 +12,22 @@ export default function App() {
       <header className="topbar">
         <div>
           <p className="eyebrow">Drupal 11 + DDEV + React Router</p>
-          <h1>Headless starter</h1>
+          <h1>grahamethompson.dev</h1>
         </div>
         <nav className="nav">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/articles">Articles</NavLink>
           <NavLink to="/about">About</NavLink>
+          <NavLink to="/search">Search</NavLink>
         </nav>
       </header>
 
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/articles" element={<ArticlesPage />} />
-        <Route path="/articles/:slug" element={<ArticlePage />} />
+        <Route path="/article/:alias" element={<ArticlePage />} />
         <Route path="/404" element={<NotFoundPage />} />
-        <Route path="*" element={<PageByAliasPage />} />
+        <Route path=":alias" element={<PageByAliasPage />} />
         <Route path="/search" element={<SearchPage />} />
       </Routes>
     </div>

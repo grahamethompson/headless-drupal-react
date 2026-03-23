@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { fetchArticleBySlug } from "../lib/drupal";
+import { useLocation } from "react-router-dom";
+import { fetchArticleByAlias } from "../lib/drupal";
 import { ErrorState, Hero, LoadingState, Meta } from "../components/LayoutBits";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function ArticlePage() {
-  const { slug } = useParams();
+  const location = useLocation();
   const [article, setArticle] = useState(null);
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
@@ -13,7 +13,7 @@ export function ArticlePage() {
   useEffect(() => {
     let mounted = true;
 
-    fetchArticleBySlug(slug)
+    fetchArticleByAlias(location.pathname)
       .then((item) => {
         if (!mounted) return;
         setArticle(item);
@@ -24,11 +24,10 @@ export function ArticlePage() {
         setError(err.message);
         setStatus("error");
       });
-
     return () => {
       mounted = false;
     };
-  }, [slug]);
+  }, [location.pathname]);
 
   if (status === "loading") {
     return <LoadingState label="Loading article…" />;

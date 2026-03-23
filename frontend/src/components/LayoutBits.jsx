@@ -21,11 +21,10 @@ export function Meta({ created, alias }) {
 }
 
 export function ArticleCard({ article }) {
-  const slug = article.alias.replace("/articles/", "");
   return (
     <article className="card">
       <h3>
-        <Link to={`/articles/${slug}`}>{article.title}</Link>
+        <Link to={article.alias || "/articles"}>{article.title}</Link>
       </h3>
       <Meta created={article.created} alias={article.alias} />
       <div className="body" dangerouslySetInnerHTML={{ __html: article.body }} />

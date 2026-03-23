@@ -77,12 +77,10 @@ export async function fetchArticles() {
     "page[limit]": "50",
     "fields[node--article]": "title,body,created,path",
   });
-
   return (json.data || []).map(normalizeArticle);
 }
 
-export async function fetchArticleBySlug(slug) {
-  const alias = `/articles/${slug}`;
+export async function fetchArticleByAlias(alias) {
   const articles = await fetchArticles();
   return articles.find((article) => article.alias === alias) || null;
 }

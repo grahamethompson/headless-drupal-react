@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { fetchPageByAlias } from "../lib/drupal";
 import { ErrorState, Hero, LoadingState } from "../components/LayoutBits";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function PageByAliasPage() {
+  const { alias } = useParams();
   const location = useLocation();
   const [page, setPage] = useState(null);
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
 
+  console.log("Alias param:", alias);
   useEffect(() => {
     let mounted = true;
 
