@@ -1,13 +1,24 @@
 # Drupal 11 Headless Starter
 
-A starter repository for local headless Drupal development with:
+A ready-to-run starter for building a local headless Drupal experience with a React frontend.
 
-- Drupal 11 (Composer-managed)
-- DDEV for local infrastructure
-- core JSON:API enabled for content delivery
-- React + Vite starter app that reads published Drupal `Article` content
+It combines:
 
-## What this gives you
+- **Drupal 11** managed with Composer
+- **DDEV** for local development
+- **JSON:API** for content delivery
+- **React + Vite** for the frontend app
+
+## Why this starter exists
+
+This project is meant to give you the fastest possible path to a working headless setup:
+
+- Drupal runs as the content backend
+- JSON:API exposes content for consumption
+- React renders content in a separate frontend app
+- DDEV keeps the local environment predictable and easy to bootstrap
+
+## What’s included
 
 - A Composer-based Drupal 11 codebase rooted at `web/`
 - DDEV config for Drupal + Node.js
@@ -102,16 +113,15 @@ Override the backend manually if needed:
 echo 'VITE_DRUPAL_BASE_URL=https://some-other-drupal.example' > frontend/.env.local
 ```
 
-## Next steps
+## To Do
 
-A few sensible extensions for a real project:
 
-- add custom content types and fields in Drupal
-- export Drupal config to `config/sync`
+
+
 - add authentication for writes or previews
 - introduce a typed API client in React
 - split frontend deployment from Drupal hosting
-- add custom modules or recipes for your content model
+- add custom modules or recipes for  content model
 
 ## Notes
 
