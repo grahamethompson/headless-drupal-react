@@ -115,9 +115,6 @@ echo 'VITE_DRUPAL_BASE_URL=https://some-other-drupal.example' > frontend/.env.lo
 
 ## To Do
 
-
-
-
 - add authentication for writes or previews
 - introduce a typed API client in React
 - split frontend deployment from Drupal hosting
