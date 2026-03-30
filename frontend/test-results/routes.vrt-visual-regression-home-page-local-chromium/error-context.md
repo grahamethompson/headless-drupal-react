@@ -1,0 +1,66 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: Drupal 11 + DDEV + React Router
+      - heading "grahamethompsons.dev" [level=1] [ref=e7]
+    - navigation [ref=e8]:
+      - link "Home" [ref=e9] [cursor=pointer]:
+        - /url: /
+      - link "Articles" [ref=e10] [cursor=pointer]:
+        - /url: /articles
+      - link "About" [ref=e11] [cursor=pointer]:
+        - /url: /about
+      - link "Search" [ref=e12] [cursor=pointer]:
+        - /url: /search
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - paragraph [ref=e15]: React Router variant
+      - heading "Drupal-backed homepage" [level=2] [ref=e16]
+      - paragraph [ref=e17]: A Vite frontend reading Drupal Page and Article nodes over JSON:API.
+      - generic [ref=e18]:
+        - generic [ref=e19]: Drupal base URL
+        - code [ref=e20]: https://drupal11-headless.ddev.site
+    - generic [ref=e21]:
+      - heading "Pages" [level=2] [ref=e22]
+      - generic [ref=e23]:
+        - article [ref=e24]:
+          - heading "About" [level=3] [ref=e25]:
+            - link "About" [ref=e26] [cursor=pointer]:
+              - /url: /about
+          - paragraph [ref=e27]: /about
+        - article [ref=e28]:
+          - heading "Basic content page" [level=3] [ref=e29]:
+            - link "Basic content page" [ref=e30] [cursor=pointer]:
+              - /url: /basic
+          - paragraph [ref=e31]: /basic
+    - generic [ref=e32]:
+      - heading "Latest articles" [level=2] [ref=e33]
+      - generic [ref=e34]:
+        - article [ref=e35]:
+          - heading "Hello from Drupal 11" [level=3] [ref=e36]:
+            - link "Hello from Drupal 11" [ref=e37] [cursor=pointer]:
+              - /url: /article/hello-drupal-11
+          - paragraph [ref=e38]: 3/18/2026 · /article/hello-drupal-11
+          - paragraph [ref=e40]:
+            - text: This article was created by the starter seed script. Your React app is reading published
+            - strong [ref=e41]: Article
+            - text: nodes from Drupal's core JSON:API endpoint.
+        - article [ref=e42]:
+          - heading "Headless starter ready" [level=3] [ref=e43]:
+            - link "Headless starter ready" [ref=e44] [cursor=pointer]:
+              - /url: /article/headless-starter-ready
+          - paragraph [ref=e45]: 3/18/2026 · /article/headless-starter-ready
+          - paragraph [ref=e47]: You can add fields in Drupal, expose published content through JSON:API, and adapt the frontend to map those fields into components.
+        - article [ref=e48]:
+          - heading "Next steps" [level=3] [ref=e49]:
+            - link "Next steps" [ref=e50] [cursor=pointer]:
+              - /url: /article/next-steps
+          - paragraph [ref=e51]: 3/18/2026 · /article/next-steps
+          - list [ref=e53]:
+            - listitem [ref=e54]: Create a custom content type for your project.
+            - listitem [ref=e55]: Add authentication for write operations.
+            - listitem [ref=e56]: Deploy the frontend separately from Drupal.
+```

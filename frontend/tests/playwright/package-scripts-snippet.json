@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "vrt": "playwright test -c tests/playwright/playwright.config.ts",
+    "vrt:update": "playwright test -c tests/playwright/playwright.config.ts --update-snapshots",
+    "vrt:ui": "playwright test -c tests/playwright/playwright.config.ts --ui"
+  }
+}

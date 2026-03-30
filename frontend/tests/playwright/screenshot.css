@@ -1,0 +1,7 @@
+/* Optional helpers for unstable regions during screenshots. */
+[data-build-id],
+[data-live-time],
+[data-dev-only],
+iframe {
+  visibility: hidden !important;
+}
